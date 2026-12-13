@@ -3,6 +3,16 @@ target/
 *.tar.gz
 *.zip
 
+# Package build inputs and outputs of packaging/build-package.sh
+/packaging/omatunes
+/packaging/omatunes.desktop
+/packaging/omatunes.png
+/packaging/LICENSE
+/packaging/src/
+/packaging/pkg/
+/packaging/*.pkg.tar.*
+/packaging/SHA256SUMS
+
 # Private development docs — keep local only, not on public GitHub
 AGENTS.md
 ARCHITECTURE.md

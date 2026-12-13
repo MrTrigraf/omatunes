@@ -1,0 +1,32 @@
+# Maintainer: Velora project
+
+pkgname=omatunes-velora
+pkgver=1.3.0.velora.2
+pkgrel=1
+pkgdesc="Music player and library manager with the Velora Russian interface"
+arch=('x86_64')
+url='https://github.com/MrTrigraf/omatunes'
+license=('MIT')
+options=('!debug')
+install="$pkgname.install"
+depends=(
+  'alsa-lib'
+  'glibc'
+  'libgcc'
+  'libpipewire'
+  'opus'
+)
+provides=('omatunes')
+conflicts=('omatunes')
+# Пакет собирается из готового бинарника: вторая компиляция Rust не нужна.
+# Бинарник, desktop-файл, иконку и лицензию кладёт рядом с PKGBUILD
+# скрипт packaging/build-package.sh.
+source=('omatunes' 'omatunes.desktop' 'omatunes.png' 'LICENSE')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm755 omatunes "$pkgdir/usr/bin/omatunes"
+  install -Dm644 omatunes.desktop "$pkgdir/usr/share/applications/omatunes.desktop"
+  install -Dm644 omatunes.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/omatunes.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

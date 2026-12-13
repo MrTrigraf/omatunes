@@ -42,13 +42,18 @@ jobs:
       - name: Build release
         run: cargo build --release --locked
 
-      - name: Create checksums
+      - name: Build the package
         if: startsWith(github.ref, 'refs/tags/')
         run: |
+          useradd -m builder
+          chown -R builder .
+          su builder -c 'packaging/build-package.sh target/release/omatunes'
           mkdir -p dist
-          cp target/release/omatunes dist/omatunes
+          pkg="$(ls packaging/omatunes-velora-*.pkg.tar.zst)"
+          mv "$pkg" dist/omatunes-velora-x86_64.pkg.tar.zst
           cd dist
-          sha256sum omatunes > SHA256SUMS
+          sha256sum omatunes-velora-x86_64.pkg.tar.zst > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Upload release files
         if: startsWith(github.ref, 'refs/tags/')
@@ -56,7 +61,7 @@ jobs:
         with:
           name: omatunes-velora
           path: |
-            dist/omatunes
+            dist/*.pkg.tar.zst
             dist/SHA256SUMS
           if-no-files-found: error
 
