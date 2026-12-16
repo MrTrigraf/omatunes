@@ -5,6 +5,7 @@ target/
 
 # Package build inputs and outputs of packaging/build-package.sh
 /packaging/omatunes
+/packaging/omatunes-open
 /packaging/omatunes.desktop
 /packaging/omatunes.png
 /packaging/LICENSE

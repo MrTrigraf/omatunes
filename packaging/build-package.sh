@@ -15,6 +15,7 @@ fi
 
 # makepkg берёт локальные источники из каталога PKGBUILD.
 install -m 755 "$binary" "$here/omatunes"
+install -m 755 "$repo/scripts/omatunes-open" "$here/omatunes-open"
 install -m 644 "$repo/scripts/omatunes.desktop" "$here/omatunes.desktop"
 install -m 644 "$repo/assets/omatunes.png" "$here/omatunes.png"
 install -m 644 "$repo/LICENSE" "$here/LICENSE"
