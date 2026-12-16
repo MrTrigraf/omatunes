@@ -18,15 +18,19 @@ jobs:
     container:
       image: archlinux:base-devel
     steps:
-      - name: Install build dependencies
-        run: |
-          pacman -Syu --noconfirm --needed \
-            git rust clang pipewire alsa-lib opus fontconfig freetype2 \
-            libxkbcommon wayland libx11 libxcursor libxrandr libxi \
-            libxinerama mesa
+      - name: Install git for the checkout
+        run: pacman -Syu --noconfirm --needed git
 
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          source packaging/PKGBUILD
+          pacman -S --noconfirm --needed \
+            rust clang pipewire alsa-lib opus fontconfig freetype2 \
+            libxkbcommon wayland libx11 libxcursor libxrandr libxi \
+            libxinerama mesa "${depends[@]}"
 
       # Upstream files are not rustfmt-clean yet. Check the new locale module
       # until the repository gets a separate formatting commit.
